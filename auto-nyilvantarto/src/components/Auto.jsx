@@ -1,4 +1,3 @@
-
 export default function Auto({rendszam, evjarat, fogyasztas, onTorles}){
     return (
         <div className="auto">
