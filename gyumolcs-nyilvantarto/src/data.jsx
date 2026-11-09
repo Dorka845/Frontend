@@ -21,7 +21,7 @@ export function listazgyumi(){
 }
 
 export function felvesz(ujgyumi){
-    if(GYUMOLCSOK.find(a=>a.name == ujgyumi.nev))
+    if(GYUMOLCSOK.find(a=>a.nev == ujgyumi.nev))
         return;
 
     GYUMOLCSOK=[...GYUMOLCSOK, ujgyumi]
