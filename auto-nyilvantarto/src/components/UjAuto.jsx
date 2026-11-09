@@ -1,18 +1,26 @@
+import { useState } from "react";
 import { felvesz, listaz } from "../data";
 
 export default function UjAuto(setAutok) {
+  const [inputAuto, setInputAuto] = useState({
+    rendszam: "",
+    evjarat: 2026,
+    fogyasztas: 5.0
+  });
+
   function onSave() {
-    const rendszam = document.getElementById("input-rendszam").value;
-    const evjarat = document.getElementById("input-evjarat").value * 1;
-    const fogyasztas = document.getElementById("input-fogyasztas").value * 1;
-
-    felvesz({
-        rendszam: rendszam,
-        evjarat: evjarat,
-        fogyasztas: fogyasztas,
-    });
-
+    felvesz(inputAuto);
     setAutok(listaz());
+  }
+
+  function inputsChange(inputTarget, inputValue){
+    //console.log(`traget: ${inputTarget}, value: ${inputValue}`);
+    setInputAuto(prevInput=>{
+      return{
+        ...prevInput,
+        [inputTarget]: inputValue
+      }
+    });
   }
 
   return (
@@ -22,24 +30,44 @@ export default function UjAuto(setAutok) {
           <tr>
             <td>Rendszám:</td>
             <td>
-              <input type="text" id="input-rendszam" />
+              <input
+                type="text"
+                id="input-rendszam"
+                value={inputAuto.rendszam}
+                onChange={(event)=>inputsChange('rendszam', event.target.value)}
+              />
             </td>
           </tr>
           <tr>
             <td>Évjárat:</td>
             <td>
-              <input type="text" id="input-evjarat" min="1900" />
+              <input
+                type="text"
+                id="input-evjarat"
+                min="1900"
+                value={inputAuto.evjarat}
+                onChange={(event)=>inputsChange('evjarat', event.target.value)}
+              />
             </td>
           </tr>
           <tr>
             <td>Fogyasztás:</td>
             <td>
-              <input type="text" id="input-fogyasztas" stop="0.1" min="0.1" />
+              <input
+                type="text"
+                id="input-fogyasztas"
+                stop="0.1"
+                min="0.1"
+                value={inputAuto.fogyasztas}
+                onChange={(event)=>inputsChange('fogyasztas', event.target.value)}
+              />
             </td>
           </tr>
           <tr>
             <td colSpan="2">
-              <button type="button" onClick={onSave}>Mentés</button>
+              <button type="button" onClick={onSave}>
+                Mentés
+              </button>
             </td>
           </tr>
         </tbody>

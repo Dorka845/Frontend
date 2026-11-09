@@ -1,0 +1,37 @@
+.butorok {
+  border:2px solid white;
+  border-radius: 10px;
+  margin-left:800px;
+  margin-bottom: 15px;
+  padding: 15px;
+  background-color: rgb(119, 95, 119);
+  color: black;
+  font-weight: bold;
+}
+
+#gomb1 {
+  border: 2px solid black;
+  border-radius: 5px;
+  background-color: white;
+  color: black;
+  font-weight: bold;
+}
+
+.ujbutorok {
+  border:2px solid white;
+  border-radius: 10px;
+  margin-left: 120px;
+  padding: 15px;
+  background-color: rgb(119, 95, 119);
+  color: black;
+  font-weight: bold;
+}
+
+#gomb2 {
+  border: 2px solid black;
+  border-radius: 5px;
+  background-color: white;
+  color: black;
+  font-weight: bold;
+  align-items: center;
+}
