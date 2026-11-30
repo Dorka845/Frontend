@@ -1,0 +1,27 @@
+[
+    {
+        "rendszam": "FTH-123",
+        "evjarat": 1999,
+        "fogyasztas": 6.6
+    },
+    {
+        "rendszam": "RAB-689",
+        "evjarat": 2020,
+        "fogyasztas": 5.3
+    },
+    {
+        "rendszam": "PPE-772",
+        "evjarat": 2018,
+        "fogyasztas": 4.9
+    },
+    {
+        "rendszam": "KLM-456",
+        "evjarat": 2015,
+        "fogyasztas": 7.2
+    },
+    {
+        "rendszam": "XYZ-789",
+        "evjarat": 2022,
+        "fogyasztas": 3.8
+    }
+]
