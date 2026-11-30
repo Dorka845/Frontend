@@ -1,16 +1,36 @@
 import { useState } from "react";
 import { felvesz, listaz } from "../data";
 
-export default function UjAuto(setAutok) {
+export default function UjAuto({setAutok}) {
   const [inputAuto, setInputAuto] = useState({
     rendszam: "",
     evjarat: 2026,
     fogyasztas: 5.0
   });
 
-  function onSave() {
+  async function onSave() {
     felvesz(inputAuto);
     setAutok(listaz());
+    try {
+    const response = await fetch("http://localhost:3000/uj-autok", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        auto: inputAuto,
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error("Az autó mentése sikertelen!");
+    }
+
+    const data = await response.json();
+    setAutok(data.autok);
+  } catch (error) {
+    console.error(error);
+  }
   }
 
   function inputsChange(inputTarget, inputValue){
