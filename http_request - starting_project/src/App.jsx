@@ -6,7 +6,7 @@ import DeleteConfirmation from './components/DeleteConfirmation.jsx';
 import logoImg from './assets/logo.png';
 import AvailablePlaces from './components/AvailablePlaces.jsx';
 import { useEffect } from 'react';
-import { fetchPlaces } from './http.js';
+import { fetchPlaces, updateUserPlaces } from './http.js';
 
 function App() {
   const selectedPlace = useRef();
@@ -31,7 +31,7 @@ function App() {
     setModalIsOpen(false);
   }
 
-  function handleSelectPlace(selectedPlace) {
+  async function handleSelectPlace(selectedPlace) {
     setUserPlaces((prevPickedPlaces) => {
       if (!prevPickedPlaces) {
         prevPickedPlaces = [];
@@ -41,6 +41,16 @@ function App() {
       }
       return [selectedPlace, ...prevPickedPlaces];
     });
+
+    try {
+      if(userPlaces.some(p => p.id === selectedPlace.id))
+        await updateUserPlaces([selectedPlace, ...userPlaces]);
+    } catch (error) {
+      setUserPlaces(prevUsesPlaces =>{
+        return prevUsesPlaces.filter(p => p.id !== selectedPlace.id);
+      });
+      console.error(error);
+    }
   }
 
   const handleRemovePlace = useCallback(async function handleRemovePlace() {
@@ -48,8 +58,17 @@ function App() {
       prevPickedPlaces.filter((place) => place.id !== selectedPlace.current.id)
     );
 
+    try{
+      await updateUserPlaces(userPlaces.filter(p => p.id != selectedPlace.current.id)
+      );
+    }
+    catch(error){
+      setUserPlaces([selectedPlace.current, ...userPlaces]);
+      console.log(error);
+    }
+
     setModalIsOpen(false);
-  }, []);
+  }, [userPlaces]);
 
   return (
     <>
