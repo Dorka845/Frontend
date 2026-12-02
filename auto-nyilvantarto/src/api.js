@@ -1,5 +1,4 @@
-// A backend elérése. Ha máshol fut, a .env fájlban: VITE_API_URL=http://...
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+const API_URL = 'http://localhost:3000';
 
 async function keres(utvonal, opciok = {}) {
   let response;
