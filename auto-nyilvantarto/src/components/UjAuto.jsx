@@ -17,7 +17,7 @@ function validateForm(values){
 
   const errors = {};
   const trimmedRendszam = rendszam.trim();
-  const rendszamPattern = /^(?:[A-Z]{3}-[0-9]{3}|[A-Z]{4}-[0-9]{3})$/i;
+  const rendszamPattern = /^[A-Z]{3,4}-[0-9]{3}$/i; //regularis kifejezes
 
   if(trimmedRendszam.length === 0){
     errors.rendszam = 'A rendszám nem lehet üres!';
